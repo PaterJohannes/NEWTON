@@ -35,7 +35,57 @@ function pos(b){return [320+b.x*15,300-b.y*15]}
 var velocitiesHidden=false;
 // Dessiner la flèche de vitesse initiale du corps i :
 // origine au point t=0, direction selon (vx,vy), longueur selon la norme.
-function drawInitialVelocity(i){var vector=$('velocity'+(i+1));if(velocitiesHidden){vector.setAttribute('display','none');vector.style.display='none';return}vector.removeAttribute('display');vector.removeAttribute('visibility');var b=starts[i],g=$('velocity'+(i+1)),line=g.querySelector('line'),head=g.querySelector('polygon'),v=Math.hypot(b.vx,b.vy),p=pos(b);if(v<0.00001){g.style.display='none';return}g.style.display='';var ux=b.vx/v,uy=-b.vy/v,L=35+v*20,x=p[0]+ux*L,y=p[1]+uy*L;line.setAttribute('x1',p[0]);line.setAttribute('y1',p[1]);line.setAttribute('x2',x);line.setAttribute('y2',y);var px=-uy,py=ux;head.setAttribute('points',x+','+y+' '+(x-8*ux+4*px)+','+(y-8*uy+4*py)+' '+(x-8*ux-4*px)+','+(y-8*uy-4*py));var label=g.querySelector('text');label.setAttribute('x',x+9*px);label.setAttribute('y',y+9*py)}
+function drawInitialVelocity(i) {
+  const g = $('velocity' + (i + 1));
+
+  if (velocitiesHidden) {
+    g.setAttribute('display', 'none');
+    g.style.display = 'none';
+    return;
+  }
+
+  g.removeAttribute('display');
+  g.removeAttribute('visibility');
+
+  const b = starts[i];
+  const v = Math.hypot(b.vx, b.vy);
+  if (v === 0) {
+    g.style.display = 'none';
+    return;
+  }
+  g.style.display = '';
+
+  const [x0, y0] = pos(b);
+  const ux = b.vx / v;
+  const uy = -b.vy / v;
+  const length = 28.75 * v;
+  const x = x0 + ux * length;
+  const y = y0 + uy * length;
+
+  const line = g.querySelector('line');
+  line.setAttribute('stroke-linecap', 'butt');
+  line.setAttribute('x1', x0);
+  line.setAttribute('y1', y0);
+  line.setAttribute('x2', x);
+  line.setAttribute('y2', y);
+
+  const px = -uy;
+  const py = ux;
+  const headLength = Math.min(8, length);
+  const halfWidth = headLength / 2;
+  const baseX = x - headLength * ux;
+  const baseY = y - headLength * uy;
+
+  g.querySelector('polygon').setAttribute('points', [
+    `${x},${y}`,
+    `${baseX + halfWidth * px},${baseY + halfWidth * py}`,
+    `${baseX - halfWidth * px},${baseY - halfWidth * py}`
+  ].join(' '));
+
+  const label = g.querySelector('text');
+  label.setAttribute('x', x + 9 * px);
+  label.setAttribute('y', y + 9 * py);
+}
 // DESSIN : mettre à jour les cercles, leur rayon proportionnel
 // à la racine cubique de la masse, les flèches et les trajectoires.
 function render(){for(var i=0;i<3;i++){drawInitialVelocity(i);var p=pos(bodies[i]);$('body'+(i+1)).setAttribute('cx',p[0]);$('body'+(i+1)).setAttribute('cy',p[1]);$('body'+(i+1)).setAttribute('r',5*Math.cbrt(bodies[i].m));var str='';for(var j=0;j<tracks[i].length;j++){var q=tracks[i][j];str+=(j?' L ':'M ')+(320+q[0]*15).toFixed(2)+' '+(300-q[1]*15).toFixed(2)}$('trail'+(i+1)).setAttribute('d',str)}$('status').textContent='t = '+t.toFixed(2)+' · trois corps'+(stop?' · rapprochement excessif':'')}
