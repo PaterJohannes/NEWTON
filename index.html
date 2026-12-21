@@ -3,7 +3,7 @@
 /* PRÉSENTATION : couleurs, disposition, taille du plan et commandes. */
 body{margin:0;background:#111827;color:#e5edf8;font:15px system-ui}main{max-width:none;margin:0;padding:0}main>h2,main>div,main>p,main>.grid{margin-left:12px;margin-right:12px}h2{font-size:20px}svg{display:block;width:100%;height:100vh;height:100dvh;background:#101c30;border:0;border-radius:0;touch-action:pinch-zoom}button{font:inherit;background:#285d9a;color:white;border:0;border-radius:6px;padding:10px;margin:8px 5px 8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}.panel{background:#1d2a3e;padding:12px;border-radius:9px}.control{display:grid;grid-template-columns:75px 1fr 45px;gap:6px;align-items:center;margin:10px 0}.control label,.control output{font-size:13px}input{width:100%}p{font-size:13px;color:#b7c9dc}#status{color:#d9e7fb} 
 /* Fin des règles de présentation. */
-</style></head><body><main><h2>Gravitation newtonienne — trois corps libres</h2><svg id="plane" viewBox="0 0 640 600" xmlns="http://www.w3.org/2000/svg"><path id="trail1" fill="none" stroke="#ffb366" stroke-width="1.5"/><path id="trail2" fill="none" stroke="#6fe5f0" stroke-width="1.5"/><path id="trail3" fill="none" stroke="#cf9cff" stroke-width="1.5"/><g id="velocity1" pointer-events="none"><line x1="230" y1="300" x2="230" y2="345" stroke="#ffb366" stroke-width="1.5" stroke-linecap="round"/><polygon points="230,345 226,337 234,337" fill="#ffb366"/><text fill="#ffb366" font-size="15" font-weight="bold">v₀</text></g><g id="velocity2" pointer-events="none"><line x1="410" y1="300" x2="410" y2="245" stroke="#6fe5f0" stroke-width="1.5" stroke-linecap="round"/><polygon points="410,245 406,253 414,253" fill="#6fe5f0"/><text fill="#6fe5f0" font-size="15" font-weight="bold">v₀</text></g><g id="velocity3" pointer-events="none"><line stroke="#cf9cff" stroke-width="1.5" stroke-linecap="round"/><polygon fill="#cf9cff"/><text fill="#cf9cff" font-size="15" font-weight="bold">v₀</text></g><circle id="body3" cx="320" cy="190" r="8" fill="#cf9cff"/><circle id="body1" cx="230" cy="300" r="11" fill="#ffb366"/><circle id="body2" cx="410" cy="300" r="9" fill="#6fe5f0"/></svg><div><button id="choose1">Placer corps orange</button><button id="choose2">Placer corps cyan</button><button id="choose3">Placer corps violet</button></div><div id="diagnostic" style="font-size:13px;color:#ffd27a;margin:6px 0">JavaScript non exécuté : ouvrir ce fichier dans Safari ou Chrome, hors aperçu.</div><div><button id="play">Démarrer</button><button id="reset">Retour à t = 0</button><button id="clear">Effacer les traces</button><button id="clearVectors">Effacer les vecteurs initiaux</button></div><div><label>Mode : <select id="mode"><option value="pass">Traversée (calligraphie)</option><option value="hard">Collisions élastiques</option></select></label></div><div id="status">Trois corps visibles — prêt à démarrer.</div><p>Choisissez un corps puis touchez le plan pour le positionner, ou faites-le glisser. Les flèches indiquent les vitesses initiales (direction et longueur proportionnelle à la vitesse). Les quinze curseurs définissent les conditions initiales. En mode traversée, gravitation régularisée (ε = 0,5). En mode collisions, gravitation exacte et contacts élastiques. Unités arbitraires, G = 1.</p><div class="grid"><section class="panel"><b style="color:#ffb366">Corps 1</b><div id="c1"></div></section><section class="panel"><b style="color:#6fe5f0">Corps 2</b><div id="c2"></div></section><section class="panel"><b style="color:#cf9cff">Corps 3</b><div id="c3"></div></section><section class="panel"><b>Évolution</b><div class="control"><label for="rate">Rythme</label><input id="rate" type="range" min="0.1" max="5" step="0.1" value="1"><output id="rateout">1</output></div><div class="control"><label for="traceDuration">Traces (t)</label><input id="traceDuration" type="range" min="0" max="120" step="1" value="24"><output id="traceDurationOut">24</output></div><p>Après une modification des masses ou vitesses, utiliser « Retour à t = 0 ».</p></section></div></main><script>
+</style></head><body><main><h2>Gravitation newtonienne — trois corps libres</h2><svg id="plane" viewBox="0 0 640 600" xmlns="http://www.w3.org/2000/svg"><path id="trail1" fill="none" stroke="#ffb366" stroke-width="1.5"/><path id="trail2" fill="none" stroke="#6fe5f0" stroke-width="1.5"/><path id="trail3" fill="none" stroke="#cf9cff" stroke-width="1.5"/><g id="velocity1" pointer-events="none"><line x1="230" y1="300" x2="230" y2="345" stroke="#ffb366" stroke-width="1.5" stroke-linecap="round"/><polygon points="230,345 226,337 234,337" fill="#ffb366"/><text fill="#ffb366" font-size="15" font-weight="bold">v₀</text></g><g id="velocity2" pointer-events="none"><line x1="410" y1="300" x2="410" y2="245" stroke="#6fe5f0" stroke-width="1.5" stroke-linecap="round"/><polygon points="410,245 406,253 414,253" fill="#6fe5f0"/><text fill="#6fe5f0" font-size="15" font-weight="bold">v₀</text></g><g id="velocity3" pointer-events="none"><line stroke="#cf9cff" stroke-width="1.5" stroke-linecap="round"/><polygon fill="#cf9cff"/><text fill="#cf9cff" font-size="15" font-weight="bold">v₀</text></g><circle id="body3" cx="320" cy="190" r="8" fill="#cf9cff"/><circle id="body1" cx="230" cy="300" r="11" fill="#ffb366"/><circle id="body2" cx="410" cy="300" r="9" fill="#6fe5f0"/></svg><div><button id="choose1">Placer corps orange</button><button id="choose2">Placer corps cyan</button><button id="choose3">Placer corps violet</button></div><div id="diagnostic" style="font-size:13px;color:#ffd27a;margin:6px 0">JavaScript non exécuté : ouvrir ce fichier dans Safari ou Chrome, hors aperçu.</div><div><button id="play">Démarrer</button><button id="reset">Retour à t = 0</button><button id="clear">Effacer les traces</button><button id="clearVectors">Effacer les vecteurs initiaux</button></div><div id="status">Trois corps visibles — prêt à démarrer.</div><p>Choisissez un corps puis touchez le plan pour le positionner, ou faites-le glisser. Les flèches indiquent les vitesses initiales (direction et longueur proportionnelle à la vitesse). Les quinze curseurs définissent les conditions initiales. Les corps se traversent librement. Gravitation régularisée (ε = 0,5). Unités arbitraires, G = 1.</p><div class="grid"><section class="panel"><b style="color:#ffb366">Corps 1</b><div id="c1"></div></section><section class="panel"><b style="color:#6fe5f0">Corps 2</b><div id="c2"></div></section><section class="panel"><b style="color:#cf9cff">Corps 3</b><div id="c3"></div></section><section class="panel"><b>Évolution</b><div class="control"><label for="rate">Rythme</label><input id="rate" type="range" min="0.1" max="5" step="0.1" value="1"><output id="rateout">1</output></div><div class="control"><label for="traceDuration">Traces (t)</label><input id="traceDuration" type="range" min="0" max="120" step="1" value="24"><output id="traceDurationOut">24</output></div><p>Après une modification des masses ou vitesses, utiliser « Retour à t = 0 ».</p></section></div></main><script>
 /* ============================================================
    NEWTON — SIMULATION GRAVITATIONNELLE À TROIS CORPS
    Les unités sont arbitraires et la constante G vaut 1.
@@ -22,21 +22,17 @@ var initial={m1:8,x1:-3,y1:0,v1:0.25,a1:-90,m2:2,x2:3,y2:0,v2:1,a2:90,m3:1,x3:0,
 // État du modèle : starts = positions/vitesses à t=0 ;
 // bodies = état courant ; tracks = points des trajectoires.
 // dt est le pas de temps physique ; acc accumule le temps simulé.
-var starts=[],bodies=[],tracks=[[],[],[]],running=false,t=0,drag=-1,selected=0,stop=false,previous=0,acc=0,dt=0.003;
+var starts=[],bodies=[],tracks=[[],[],[]],running=false,t=0,drag=-1,selected=0,previous=0,acc=0,dt=0.003;
 // INTERFACE : création des quinze curseurs et lecture des changements.
 // Avant le départ, position, masse et flèche initiale sont actualisées.
 function makeControls(){for(var i=1;i<=3;i++){for(var j=0;j<defs.length;j++){var d=defs[j],key=d[0]+i,wrap=document.createElement('div');wrap.className='control';var lab=document.createElement('label');lab.htmlFor=key;lab.textContent=d[1];var inp=document.createElement('input');inp.type='range';inp.id=key;inp.min=d[2];inp.max=d[3];inp.step=d[4];inp.value=initial[key];var out=document.createElement('output');out.id=key+'out';out.textContent=inp.value;wrap.appendChild(lab);wrap.appendChild(inp);wrap.appendChild(out);$('c'+i).appendChild(wrap);inp.addEventListener('input',function(e){var id=e.target.id;$(id+'out').textContent=e.target.value;if(!running&&t===0){var n=Number(id.slice(-1))-1;if(id[0]==='x'||id[0]==='y'){bodies[n][id[0]]=Number(e.target.value);starts[n][id[0]]=Number(e.target.value)}else if(id[0]==='m'){bodies[n].m=Number(e.target.value)}else if(id[0]==='v'||id[0]==='a'){var v=Number($('v'+(n+1)).value),a=Number($('a'+(n+1)).value)*Math.PI/180;starts[n].vx=v*Math.cos(a);starts[n].vy=v*Math.sin(a);bodies[n].vx=starts[n].vx;bodies[n].vy=starts[n].vy}render()}})}}}
 // Retour à t=0 : relire tous les curseurs, réinitialiser les corps,
 // supprimer les traces et rendre les vecteurs initiaux visibles.
-function reset(){hits=0;baseline=null;reason='';velocitiesHidden=false;for(var k=1;k<=3;k++){$('velocity'+k).removeAttribute('display');$('velocity'+k).removeAttribute('visibility');$('velocity'+k).style.display=''}bodies=[];for(var i=1;i<=3;i++){var angle=Number($('a'+i).value)*Math.PI/180,v=Number($('v'+i).value);bodies.push({m:Number($('m'+i).value),x:Number($('x'+i).value),y:Number($('y'+i).value),vx:v*Math.cos(angle),vy:v*Math.sin(angle)})}starts=bodies.map(function(b){return {x:b.x,y:b.y,vx:b.vx,vy:b.vy}});tracks=[[],[],[]];running=false;stop=false;t=0;acc=0;$('play').textContent='Démarrer';render()}
+function reset(){velocitiesHidden=false;for(var k=1;k<=3;k++){$('velocity'+k).removeAttribute('display');$('velocity'+k).removeAttribute('visibility');$('velocity'+k).style.display=''}bodies=[];for(var i=1;i<=3;i++){var angle=Number($('a'+i).value)*Math.PI/180,v=Number($('v'+i).value);bodies.push({m:Number($('m'+i).value),x:Number($('x'+i).value),y:Number($('y'+i).value),vx:v*Math.cos(angle),vy:v*Math.sin(angle)})}starts=bodies.map(function(b){return {x:b.x,y:b.y,vx:b.vx,vy:b.vy}});tracks=[[],[],[]];running=false;t=0;acc=0;$('play').textContent='Démarrer';render()}
 // Convertir des coordonnées physiques (x,y) en pixels SVG.
 // L'axe vertical de l'écran est orienté vers le bas.
 function pos(b){return [320+b.x*15,300-b.y*15]}
-var velocitiesHidden=false, hits=0, baseline=null, reason='';
-function hard(){return $('mode').value==='hard'}
-function radius(b){return Math.cbrt(b.m)/3}
-function invariants(){var E=0,L=0;for(var i=0;i<3;i++){var p=bodies[i];E+=p.m*(p.vx*p.vx+p.vy*p.vy)/2;L+=p.m*(p.x*p.vy-p.y*p.vx);for(var j=i+1;j<3;j++){var q=bodies[j];E-=p.m*q.m/Math.sqrt((p.x-q.x)**2+(p.y-q.y)**2+(hard()?0:0.25))}}return [E,L]}
-function fail(msg){stop=true;running=false;reason=msg;$('play').textContent='Arrêt';return false}
+var velocitiesHidden=false;
 
 // Dessiner la flèche de vitesse initiale du corps i :
 // origine au point t=0, direction selon (vx,vy), longueur selon la norme.
@@ -93,14 +89,14 @@ function drawInitialVelocity(i) {
 }
 // DESSIN : mettre à jour les cercles, leur rayon proportionnel
 // à la racine cubique de la masse, les flèches et les trajectoires.
-function render(){for(var i=0;i<3;i++){drawInitialVelocity(i);var p=pos(bodies[i]);$('body'+(i+1)).setAttribute('cx',p[0]);$('body'+(i+1)).setAttribute('cy',p[1]);$('body'+(i+1)).setAttribute('r',5*Math.cbrt(bodies[i].m));var str='';for(var j=0;j<tracks[i].length;j++){var q=tracks[i][j];str+=(j?' L ':'M ')+(320+q[0]*15).toFixed(2)+' '+(300-q[1]*15).toFixed(2)}$('trail'+(i+1)).setAttribute('d',str)}$('status').textContent='t = '+t.toFixed(2)+' · trois corps'+(stop?' · '+(reason||'rapprochement excessif'):'')+(hard()?' · chocs : '+hits+(baseline?' · ΔE : '+(invariants()[0]-baseline[0]).toExponential(2)+' · ΔL : '+(invariants()[1]-baseline[1]).toExponential(2):''):'')}
+function render(){for(var i=0;i<3;i++){drawInitialVelocity(i);var p=pos(bodies[i]);$('body'+(i+1)).setAttribute('cx',p[0]);$('body'+(i+1)).setAttribute('cy',p[1]);$('body'+(i+1)).setAttribute('r',5*Math.cbrt(bodies[i].m));var str='';for(var j=0;j<tracks[i].length;j++){var q=tracks[i][j];str+=(j?' L ':'M ')+(320+q[0]*15).toFixed(2)+' '+(300-q[1]*15).toFixed(2)}$('trail'+(i+1)).setAttribute('d',str)}$('status').textContent='t = '+t.toFixed(2)+' · trois corps'}
 // PHYSIQUE : accélérations newtoniennes des trois corps.
 // Chaque paire (i,j) est traitée une seule fois : 1-2, 1-3, 2-3.
 // Avec G=1, l'accélération de i due à j est :
-//   a_i = m_j * (r_j-r_i) / |r_j-r_i|^3.
+//   a_i = m_j * (r_j-r_i) / (|r_j-r_i|² + ε²)^(3/2).
 // Les corps se traversent sans collision. Régularisation de Plummer :
 // epsilon = 0,5 unité physique, pour limiter les accélérations à courte distance.
-function accelerations(){var a=bodies.map(function(){return {x:0,y:0}});for(var i=0;i<3;i++)for(var j=i+1;j<3;j++){var dx=bodies[j].x-bodies[i].x,dy=bodies[j].y-bodies[i].y,r2=dx*dx+dy*dy+(hard()?0:0.25);var f=1/(r2*Math.sqrt(r2));a[i].x+=bodies[j].m*dx*f;a[i].y+=bodies[j].m*dy*f;a[j].x-=bodies[i].m*dx*f;a[j].y-=bodies[i].m*dy*f}return a}
+function accelerations(){var a=bodies.map(function(){return {x:0,y:0}});for(var i=0;i<3;i++)for(var j=i+1;j<3;j++){var dx=bodies[j].x-bodies[i].x,dy=bodies[j].y-bodies[i].y,r2=dx*dx+dy*dy+0.25;var f=1/(r2*Math.sqrt(r2));a[i].x+=bodies[j].m*dx*f;a[i].y+=bodies[j].m*dy*f;a[j].x-=bodies[i].m*dx*f;a[j].y-=bodies[i].m*dy*f}return a}
 // INTÉGRATION : un pas « kick-drift-kick » (velocity Verlet).
 // 1. Demi-correction des vitesses avec les accélérations actuelles.
 // 2. Avancement des positions pendant dt.
@@ -108,14 +104,8 @@ function accelerations(){var a=bodies.map(function(){return {x:0,y:0}});for(var 
 // 4. Seconde demi-correction des vitesses.
 // On mémorise un point de trajectoire tous les huit pas,
 // avec une durée réglable en unités de temps simulé.
-function step(){if(hard())return hardStep();
-  // Un pas est transactionnel : si les nouvelles positions sont refusées,
-  // restaurer aussi les vitesses afin qu'elles correspondent toujours à t.
-  var savedBodies=bodies.map(function(b){
-    return {m:b.m,x:b.x,y:b.y,vx:b.vx,vy:b.vy}
-  });
+function step(){
   var a=accelerations();
-  if(!a)return false;
   for(var i=0;i<3;i++){
     bodies[i].vx+=a[i].x*dt/2;
     bodies[i].vy+=a[i].y*dt/2;
@@ -123,10 +113,6 @@ function step(){if(hard())return hardStep();
     bodies[i].y+=bodies[i].vy*dt
   }
   a=accelerations();
-  if(!a){
-    bodies=savedBodies;
-    return false
-  }
   for(var i=0;i<3;i++){
     bodies[i].vx+=a[i].x*dt/2;
     bodies[i].vy+=a[i].y*dt/2
@@ -140,51 +126,6 @@ function step(){if(hard())return hardStep();
   }
   return true
 }
-
-// Contacts rigides : rayon physique identique au rayon affiché / 15.
-// Recherche du premier contact sur la trajectoire quadratique de Verlet.
-function contactTime(i,j,a,limit){
- var p=bodies[i],q=bodies[j],x=q.x-p.x,y=q.y-p.y,u=q.vx-p.vx,v=q.vy-p.vy,ax=a[j].x-a[i].x,ay=a[j].y-a[i].y,R=radius(p)+radius(q);
- function f(s){return (x+u*s+ax*s*s/2)**2+(y+v*s+ay*s*s/2)**2-R*R}
- function df(s){return 2*((x+u*s+ax*s*s/2)*(u+ax*s)+(y+v*s+ay*s*s/2)*(v+ay*s))}
- if(f(0)<=1e-10&&df(0)<-1e-10)return 0;
- var l=0;
- for(var k=1;k<=16;k++){var r=limit*k/16,end=r;
- if(df(l)<0&&df(r)>0){var lo=l,hi=r;for(var n=0;n<40;n++){var mid=(lo+hi)/2;if(df(mid)<0)lo=mid;else hi=mid}end=(lo+hi)/2}
- if(f(end)<0){var lo=l,hi=end;for(var n=0;n<45;n++){var mid=(lo+hi)/2;if(f(mid)>0)lo=mid;else hi=mid}return (lo+hi)/2}
- if(f(r)<0){var lo=end,hi=r;for(var n=0;n<45;n++){var mid=(lo+hi)/2;if(f(mid)>0)lo=mid;else hi=mid}return (lo+hi)/2}
- l=r;
- }return Infinity
-}
-function advanceHard(s,a){
- bodies.forEach(function(p,i){p.x+=p.vx*s+a[i].x*s*s/2;p.y+=p.vy*s+a[i].y*s*s/2});
- var c=accelerations();bodies.forEach(function(p,i){p.vx+=(a[i].x+c[i].x)*s/2;p.vy+=(a[i].y+c[i].y)*s/2})
-}
-function hardStep(){
- var saved=bodies.map(p=>({...p})),oldHits=hits;
- function abort(msg){bodies=saved;hits=oldHits;return fail(msg)}
- for(var i=0;i<3;i++)for(var j=i+1;j<3;j++)if(Math.hypot(bodies[i].x-bodies[j].x,bodies[i].y-bodies[j].y)<radius(bodies[i])+radius(bodies[j])-1e-8)return abort('Chevauchement : modifier les positions initiales');
- if(!baseline)baseline=invariants();
- var rem=dt,loops=0;
- while(rem>1e-12){
- if(++loops>32)return abort('Contacts trop rapprochés');
- var a=accelerations(),events=[];
- for(var i=0;i<3;i++)for(var j=i+1;j<3;j++)events.push({i,j,s:contactTime(i,j,a,rem)});
- events.sort((p,q)=>p.s-q.s);var e=events[0];
- if(!Number.isFinite(e.s)){advanceHard(rem,a);break}
- if(Math.abs(events[1].s-e.s)<1e-10)return abort('Contacts multiples simultanés');
- advanceHard(e.s,a);rem-=e.s;
- var p=bodies[e.i],q=bodies[e.j],x=q.x-p.x,y=q.y-p.y,r=Math.hypot(x,y),nx=x/r,ny=y/r,rel=(q.vx-p.vx)*nx+(q.vy-p.vy)*ny;
- if(rel>=0)return abort('Contact ambigu');
- var J=2*rel/(1/p.m+1/q.m);
- p.vx+=J*nx/p.m;p.vy+=J*ny/p.m;q.vx-=J*nx/q.m;q.vy-=J*ny/q.m;hits++;
- }
- for(var i=0;i<3;i++)for(var j=i+1;j<3;j++)if(Math.hypot(bodies[i].x-bodies[j].x,bodies[i].y-bodies[j].y)<radius(bodies[i])+radius(bodies[j])-1e-8)return abort('Interpénétration numérique');
- t+=dt;
- if(Math.round(t/dt)%8===0)for(var i=0;i<3;i++){tracks[i].push([bodies[i].x,bodies[i].y]);while(tracks[i].length>Math.floor(Number($('traceDuration').value)/(8*dt)))tracks[i].shift()}
- return true
-}
-$('mode').addEventListener('change',reset);
 
 // INTERACTION : convertir la position du doigt/de la souris en SVG.
 function locationOf(e){var plane=$('plane');var point=new DOMPoint(e.clientX,e.clientY);var svgPoint=point.matrixTransform(plane.getScreenCTM().inverse());return {x:svgPoint.x,y:svgPoint.y}}
@@ -209,7 +150,7 @@ plane.addEventListener('touchend',function(){drag=-1});
 plane.addEventListener('touchcancel',function(){drag=-1});
 // COMMANDES : lecture/pause, retour à zéro, effacement des traces
 // indépendamment des flèches initiales, puis réglage de la vitesse d'évolution.
-$('play').addEventListener('click',function(){if(stop)return;running=!running;this.textContent=running?'Pause':t===0?'Démarrer':'Reprendre'});$('reset').addEventListener('click',reset);$('clear').addEventListener('click',function(){
+$('play').addEventListener('click',function(){running=!running;this.textContent=running?'Pause':t===0?'Démarrer':'Reprendre'});$('reset').addEventListener('click',reset);$('clear').addEventListener('click',function(){
   // Effacer uniquement les trois trajectoires, sans toucher aux vecteurs initiaux.
   tracks=[[],[],[]];
   for(var k=1;k<=3;k++)$('trail'+k).setAttribute('d','');
